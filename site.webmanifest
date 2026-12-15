@@ -1,12 +1,11 @@
 {
-  "id": "/",
   "name": "إعراب آية",
   "short_name": "إعراب آية",
   "description": "إعراب آيات القرآن الكريم، كلمة بكلمة",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "/?src=homescreen",
-  "scope": "/",
+  "start_url": "./?src=homescreen",
+  "scope": "./",
   "display": "standalone",
   "display_override": [
     "standalone",
