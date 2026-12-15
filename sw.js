@@ -6,21 +6,21 @@
 var CACHE = 'irab-ayah-v4';
 
 var CORE = [
-  '/',
-  '/index.html',
-  '/assets/css/style.css',
-  '/assets/js/main.js',
-  '/site.webmanifest',
-  '/assets/img/icon-192.png',
-  '/assets/img/icon-512.png',
-  '/assets/img/maskable-192.png',
-  '/assets/img/maskable-512.png',
-  '/assets/img/apple-touch-icon.png',
-  '/assets/img/favicon-32x32.png',
-  '/assets/img/ornament.svg',
-  '/assets/fonts/amiri-arabic-700.woff2',
-  '/assets/fonts/amiri-arabic-400.woff2',
-  '/assets/fonts/cairo-arabic.woff2'
+  './',
+  './index.html',
+  './assets/css/style.css',
+  './assets/js/main.js',
+  './site.webmanifest',
+  './assets/img/icon-192.png',
+  './assets/img/icon-512.png',
+  './assets/img/maskable-192.png',
+  './assets/img/maskable-512.png',
+  './assets/img/apple-touch-icon.png',
+  './assets/img/favicon-32x32.png',
+  './assets/img/ornament.svg',
+  './assets/fonts/amiri-arabic-700.woff2',
+  './assets/fonts/amiri-arabic-400.woff2',
+  './assets/fonts/cairo-arabic.woff2'
 ];
 
 self.addEventListener('install', function (event) {
@@ -58,11 +58,11 @@ self.addEventListener('fetch', function (event) {
     event.respondWith(
       fetch(req).then(function (res) {
         var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put('/index.html', copy); });
+        caches.open(CACHE).then(function (c) { c.put('./index.html', copy); });
         return res;
       }).catch(function () {
-        return caches.match('/index.html').then(function (r) {
-          return r || caches.match('/');
+        return caches.match('./index.html').then(function (r) {
+          return r || caches.match('./');
         });
       })
     );
