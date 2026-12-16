@@ -560,3 +560,171 @@ body::before{
   body::before{background-size:170px 170px; opacity:calc(var(--orn-mobile) * .42)}
   .hero::after{background-size:170px 170px; opacity:var(--orn-mobile)}
 }
+
+/* ==========================================================================
+   تفاعل الحلقة: زر مشاركة + زرار لايك بعدّاد
+   ========================================================================== */
+.ep-actions{
+  display:flex; align-items:center; flex-wrap:wrap; gap:10px;
+  margin-top:16px; padding-top:14px;
+  border-top:1px solid rgba(227,192,101,.12);
+}
+.ep-act{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:8px 15px;
+  border:1px solid rgba(227,192,101,.24);
+  border-radius:999px;
+  background:rgba(227,192,101,.05);
+  color:#C9C1AF;
+  font-family:inherit; font-size:13.5px; font-weight:700; line-height:1.4;
+  cursor:pointer;
+  transition:color .18s ease, border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.ep-act:hover{color:var(--gold); border-color:rgba(227,192,101,.55); background:var(--gold-soft)}
+.ep-act:active{transform:translateY(1px)}
+.ep-act-ico{display:inline-flex; align-items:center}
+.ep-act-ico svg{width:17px; height:17px; display:block}
+.ep-like .ep-act-ico svg{fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round}
+.ep-like.is-liked{color:var(--gold); border-color:rgba(227,192,101,.62); background:rgba(227,192,101,.14)}
+.ep-like.is-liked .ep-act-ico svg{fill:currentColor; stroke:currentColor}
+.ep-like.is-liked .ep-act-ico{animation:ep-heart .34s ease}
+@keyframes ep-heart{
+  0%{transform:scale(1)} 40%{transform:scale(1.22)} 100%{transform:scale(1)}
+}
+.ep-count{
+  min-width:1.7em; padding:1px 8px;
+  border:1px solid rgba(227,192,101,.2);
+  border-radius:999px;
+  background:rgba(9,22,19,.55);
+  color:var(--gold);
+  font-size:12px; font-weight:700;
+  font-variant-numeric:tabular-nums;
+  text-align:center;
+}
+.ep-count[hidden]{display:none}
+
+/* نافذة المشاركة */
+.share-layer{
+  position:fixed; inset:0; z-index:60;
+  display:flex; align-items:center; justify-content:center;
+  padding:18px;
+  background:rgba(6,15,13,.68);
+  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+  opacity:0;
+  transition:opacity .18s ease;
+}
+.share-layer[hidden]{display:none}
+.share-layer.is-open{opacity:1}
+.share-panel{
+  width:min(390px,100%);
+  padding:22px 20px 18px;
+  border:1px solid rgba(227,192,101,.3);
+  border-radius:22px;
+  background:linear-gradient(160deg,#1B3A33,#132B26);
+  box-shadow:0 30px 60px rgba(0,0,0,.5);
+  transform:translateY(10px);
+  transition:transform .18s ease;
+}
+.share-layer.is-open .share-panel{transform:none}
+.share-head{
+  margin:0 0 6px;
+  color:var(--cream);
+  font-size:16.5px; font-weight:800; text-align:center;
+}
+.share-sub{
+  margin:0 0 16px;
+  color:var(--muted); font-size:12.5px; text-align:center;
+  direction:ltr; word-break:break-all;
+}
+.share-opts{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.share-opt{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  padding:13px 10px;
+  border:1px solid rgba(227,192,101,.2);
+  border-radius:14px;
+  background:rgba(227,192,101,.06);
+  color:var(--cream);
+  font-family:inherit; font-size:14px; font-weight:700;
+  text-decoration:none; cursor:pointer;
+  transition:background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.share-opt:hover{background:rgba(227,192,101,.14); border-color:rgba(227,192,101,.5)}
+.share-opt:active{transform:translateY(1px)}
+.share-opt svg{width:18px; height:18px; flex:0 0 auto}
+.share-opt.is-done{color:var(--gold); border-color:rgba(227,192,101,.6); background:rgba(227,192,101,.16)}
+.share-close{
+  width:100%; margin-top:12px; padding:11px;
+  border:1px solid rgba(227,192,101,.16);
+  border-radius:12px;
+  background:transparent;
+  color:var(--muted);
+  font-family:inherit; font-size:13.5px; font-weight:700;
+  cursor:pointer;
+}
+.share-close:hover{color:var(--cream); border-color:rgba(227,192,101,.35)}
+
+@media (max-width:700px){
+  .ep-act{padding:8px 13px; font-size:13px}
+  .share-layer{align-items:flex-end; padding:0}
+  .share-panel{
+    width:100%;
+    border-radius:22px 22px 0 0;
+    padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px));
+    transform:translateY(16px);
+  }
+}
+
+/* ==========================================================================
+   زر «اشترك» + نافذة التثبيت / RSS
+   ========================================================================== */
+.nav-sub{
+  padding:7px 16px;
+  border:1px solid rgba(227,192,101,.42);
+  border-radius:999px;
+  background:transparent;
+  color:var(--gold);
+  font-family:inherit; font-size:14px; font-weight:700; line-height:1.5;
+  cursor:pointer;
+  transition:background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.nav-sub:hover{background:var(--gold-soft); border-color:var(--gold); transform:translateY(-1px)}
+.nav-sub:active{transform:translateY(0)}
+
+.sub-panel{text-align:center}
+.sub-intro{margin:0 0 10px; color:#CFC8BA; font-size:14px; line-height:1.95}
+.sub-note{margin:0 0 14px; color:var(--muted); font-size:12.5px; line-height:1.8}
+.sub-install{
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  width:100%; padding:13px 18px;
+  border:0; border-radius:14px;
+  background:var(--gold); color:#12251F;
+  font-family:inherit; font-size:15px; font-weight:800;
+  cursor:pointer;
+  box-shadow:0 12px 26px rgba(227,192,101,.2);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.sub-install:hover{transform:translateY(-2px); box-shadow:0 16px 32px rgba(227,192,101,.3)}
+.sub-install[hidden]{display:none}
+.sub-install svg{width:18px; height:18px}
+.sub-steps{display:grid; gap:10px; text-align:start}
+.sub-steps[hidden]{display:none}
+.sub-step{
+  padding:12px 14px;
+  border:1px solid rgba(227,192,101,.18);
+  border-radius:14px;
+  background:rgba(227,192,101,.05);
+  color:#CFC8BA; font-size:13.5px; line-height:1.9;
+}
+.sub-os{display:block; margin-bottom:2px; color:var(--gold); font-size:12.5px; font-weight:800}
+.sub-how{display:block}
+.sub-how svg{width:15px; height:15px; vertical-align:-2px; margin:0 2px}
+.sub-rss{
+  margin:16px 0 0; padding-top:14px;
+  border-top:1px dashed rgba(227,192,101,.22);
+  color:var(--muted); font-size:13px; line-height:1.9;
+}
+.sub-rss a{
+  color:var(--gold); font-weight:800; text-decoration:none;
+  border-bottom:1px solid rgba(227,192,101,.4);
+}
+.sub-rss a:hover{border-bottom-color:var(--gold)}

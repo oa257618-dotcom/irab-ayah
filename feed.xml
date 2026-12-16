@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  إعراب آية — RSS الحلقات
+  كل حلقة جديدة: انسخ بلوك <item> اللي تحت وعدّل العنوان واللينك والتاريخ،
+  وحدّث <lastBuildDate>. اللينك بيفتح الموقع على نفس الحلقة (#ep-XX).
+-->
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>إعراب آية</title>
+    <link>https://oa257618-dotcom.github.io/irab-ayah/</link>
+    <description>إعراب آيات القرآن الكريم كلمة بكلمة — سلسلة من إعداد عمر أحمد.</description>
+    <language>ar</language>
+    <lastBuildDate>Wed, 16 Dec 2026 18:58:00 +0200</lastBuildDate>
+    <atom:link href="https://oa257618-dotcom.github.io/irab-ayah/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>الحلقة ١</title>
+      <link>https://oa257618-dotcom.github.io/irab-ayah/#ep-01</link>
+      <guid isPermaLink="true">https://oa257618-dotcom.github.io/irab-ayah/#ep-01</guid>
+      <description>الحلقة ١ من سلسلة «إعراب آية»: آية من القرآن الكريم، وإعرابها كلمة بكلمة.</description>
+      <pubDate>Wed, 16 Dec 2026 18:58:00 +0200</pubDate>
+    </item>
+
+  </channel>
+</rss>

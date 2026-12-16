@@ -3,7 +3,7 @@
    ويفتح بسرعة من الكاش لو النت قطع. مش بيعرض أي محتوى قديم عن غير قصد:
    الصفحة نفسها بتتجاب من الشبكة الأول. */
 
-var CACHE = 'irab-ayah-v4';
+var CACHE = 'irab-ayah-v5';
 
 var CORE = [
   './',
@@ -52,6 +52,9 @@ self.addEventListener('fetch', function (event) {
 
   /* الفيديو مش بيتخزن في الكاش */
   if (/\.(mp4|webm|m4v|mov)$/i.test(url.pathname)) return;
+
+  /* ملفات XML (RSS) بتتجاب من الشبكة على طول عشان الحلقات الجديدة تبان */
+  if (/\.xml$/i.test(url.pathname)) return;
 
   /* الصفحة: الشبكة الأول، والكاش لو النت وقع */
   if (req.mode === 'navigate') {
