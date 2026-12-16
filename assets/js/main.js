@@ -323,6 +323,7 @@
       if (t === layer) { closeSub(); return; }
       if (!t.closest) return;
       if (t.closest('[data-sub-close]')) { closeSub(); return; }
+      if (t.closest('.sub-rss a')) recordSub(layer);   /* فتح RSS = متابعة حقيقية */
     });
 
     var installBtn = layer.querySelector('[data-sub-install]');
@@ -336,6 +337,7 @@
         if (choice && choice.outcome === 'accepted') {
           installBtn.hidden = true;
           if (note) note.textContent = 'تمام — الأيقونة بقت على شاشة جهازك.';
+          recordSub(layer);
         } else if (note) {
           note.textContent = 'مفيش مشكلة، تقدر تثبّته في أي وقت من قائمة المتصفح.';
         }
@@ -351,7 +353,8 @@
     return layer;
   }
 
-  /* عدّاد المتابعين: بيزيد أول مرة كل جهاز يفتح نافذة الاشتراك */
+  /* عدّاد المتابعين: بيزيد بس لما حد يكمّل الاشتراك فعلاً —
+     يقبل تثبيت الموقع، أو يفتح لينك RSS. مجرد فتح النافذة مش بيتحسب. */
   var SUB_KEY = 'subscribers';
   var SUBBED_FLAG = 'irab-subbed';
 
@@ -363,15 +366,18 @@
   }
 
   function countSubscriber(layer) {
-    var counted = storeGet(SUBBED_FLAG) === '1';
-    var url = LIKE_API + (counted ? '/get/' : '/hit/') + LIKE_NS + '/' + SUB_KEY;
-    fetch(url, { cache: 'no-store' })
+    fetch(LIKE_API + '/get/' + LIKE_NS + '/' + SUB_KEY, { cache: 'no-store' })
       .then(function (res) { return res.ok ? res.json() : null; })
-      .then(function (data) {
-        if (!data) return;
-        if (!counted) storeSet(SUBBED_FLAG, '1');
-        paintSubCount(layer, data.value);
-      })
+      .then(function (data) { if (data) paintSubCount(layer, data.value); })
+      .catch(function () {});
+  }
+
+  function recordSub(layer) {
+    if (storeGet(SUBBED_FLAG) === '1') return;   /* كل جهاز بيتحسب مرة واحدة */
+    storeSet(SUBBED_FLAG, '1');
+    fetch(LIKE_API + '/hit/' + LIKE_NS + '/' + SUB_KEY, { cache: 'no-store' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) { if (data) paintSubCount(layer, data.value); })
       .catch(function () {});
   }
 
