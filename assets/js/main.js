@@ -303,6 +303,7 @@
       '<div class="share-panel sub-panel" role="dialog" aria-modal="true" aria-labelledby="sub-head">'
       + '<p class="share-head" id="sub-head">اشترك في «إعراب آية»</p>'
       + '<p class="sub-intro">ثبّت الموقع على شاشة جهازك، وأول ما تنزل حلقة جديدة تلاقيها هنا.</p>'
+      + '<p class="sub-count" data-sub-count hidden></p>'
       + '<p class="sub-note" data-sub-note></p>'
       + '<button class="sub-install" type="button" data-sub-install hidden>'
       + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6v10.2"/><path d="M8.1 10 12 13.9 15.9 10"/><path d="M4.8 16.2v2.1a2.1 2.1 0 0 0 2.1 2.1h10.2a2.1 2.1 0 0 0 2.1-2.1v-2.1"/></svg>'
@@ -350,6 +351,30 @@
     return layer;
   }
 
+  /* عدّاد المتابعين: بيزيد أول مرة كل جهاز يفتح نافذة الاشتراك */
+  var SUB_KEY = 'followers';
+  var SUBBED_FLAG = 'irab-subbed';
+
+  function paintSubCount(layer, value) {
+    var el = layer.querySelector('[data-sub-count]');
+    if (!el || typeof value !== 'number' || !isFinite(value) || value < 1) return;
+    el.textContent = arNum(value) + ' متابع للموقع';
+    el.hidden = false;
+  }
+
+  function countSubscriber(layer) {
+    var counted = storeGet(SUBBED_FLAG) === '1';
+    var url = LIKE_API + (counted ? '/get/' : '/hit/') + LIKE_NS + '/' + SUB_KEY;
+    fetch(url, { cache: 'no-store' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        if (!counted) storeSet(SUBBED_FLAG, '1');
+        paintSubCount(layer, data.value);
+      })
+      .catch(function () {});
+  }
+
   function openSub(btn) {
     var layer = buildSubLayer();
     var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
@@ -379,6 +404,7 @@
     void layer.offsetWidth;
     layer.classList.add('is-open');
     layer.setAttribute('aria-hidden', 'false');
+    countSubscriber(layer);
 
     setTimeout(function () {
       var first = layer.querySelector('[data-sub-install]');

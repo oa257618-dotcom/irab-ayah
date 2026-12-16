@@ -692,6 +692,7 @@ body::before{
 
 .sub-panel{text-align:center}
 .sub-intro{margin:0 0 10px; color:#CFC8BA; font-size:14px; line-height:1.95}
+.sub-count{margin:0 0 12px; color:var(--gold); font-size:12.5px; line-height:1.8; text-align:center; letter-spacing:.2px}
 .sub-note{margin:0 0 14px; color:var(--muted); font-size:12.5px; line-height:1.8}
 .sub-install{
   display:inline-flex; align-items:center; justify-content:center; gap:9px;
