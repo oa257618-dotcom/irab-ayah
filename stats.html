@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>أرقام «إعراب آية»</title>
+<meta name="theme-color" content="#10231F">
+<link rel="icon" href="assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
+<style>
+  body{background:#0E1F1B;color:#EFE9DC;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 18px}
+  .stats{width:100%;max-width:520px}
+  .stats h1{font-family:Amiri,serif;font-size:30px;color:#E3C065;margin:0 0 6px;text-align:center}
+  .stats p.sub{margin:0 0 26px;text-align:center;color:#A9A296;font-size:13.5px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#132A25;border:1px solid #24403A;border-radius:16px;padding:18px 20px;margin-bottom:12px}
+  .row .label{font-size:15px;color:#E7E1D4}
+  .row .num{font-family:Amiri,serif;font-size:32px;color:#E3C065;line-height:1;min-width:56px;text-align:left}
+  .row .num.is-empty{color:#5E6B64;font-size:20px}
+  .note{margin:18px 0 0;text-align:center;color:#8B8579;font-size:12px;line-height:1.9}
+  .note a{color:#C9B27A}
+</style>
+</head>
+<body>
+<main class="stats">
+  <h1>أرقام «إعراب آية»</h1>
+  <p class="sub">بتتحدّث لوحدها كل دقيقة</p>
+
+  <div class="row"><span class="label">المتابعين (اللي دخلوا اشتركوا)</span><span class="num" id="followers">—</span></div>
+  <div class="row"><span class="label">لايكات الحلقة ١</span><span class="num" id="likes">—</span></div>
+
+  <p class="note">آخر تحديث: <span id="when">—</span><br><a href="index.html">رجوع للموقع</a></p>
+</main>
+
+<script>
+(function () {
+  var API = 'https://abacus.jasoncameron.dev';
+  var NS = 'oa257618-dotcom.github.io';
+
+  function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); }); }
+
+  function set(id, value) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (typeof value === 'number' && isFinite(value)) {
+      el.textContent = arNum(value);
+      el.classList.remove('is-empty');
+    } else {
+      el.textContent = 'مش متاح';
+      el.classList.add('is-empty');
+    }
+  }
+
+  function get(key) {
+    return fetch(API + '/get/' + NS + '/' + key, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { return d && typeof d.value === 'number' ? d.value : null; })
+      .catch(function () { return null; });
+  }
+
+  function refresh() {
+    Promise.all([get('subscribers'), get('ep-01')]).then(function (v) {
+      set('followers', v[0] === null ? null : v[0]);
+      set('likes', v[1] === null ? null : v[1]);
+      var w = document.getElementById('when');
+      if (w) w.textContent = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+    });
+  }
+
+  refresh();
+  setInterval(refresh, 60000);
+})();
+</script>
+</body>
+</html>

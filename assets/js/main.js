@@ -352,7 +352,7 @@
   }
 
   /* عدّاد المتابعين: بيزيد أول مرة كل جهاز يفتح نافذة الاشتراك */
-  var SUB_KEY = 'followers';
+  var SUB_KEY = 'subscribers';
   var SUBBED_FLAG = 'irab-subbed';
 
   function paintSubCount(layer, value) {
