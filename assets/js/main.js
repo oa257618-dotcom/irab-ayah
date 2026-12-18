@@ -47,6 +47,21 @@
       video.setAttribute('aria-label', btn.getAttribute('aria-label') || 'الحلقة');
       btn.appendChild(video);
       btn.classList.add('is-loaded');
+
+      /* عدّاد المشاهدات: بيزيد مرة واحدة في الزيارة */
+      var card = btn.closest ? btn.closest('.ep-card') : null;
+      var vkey = (card && card.id) ? card.id : '';
+      if (vkey && !storeGet(VIEWED_FLAG + vkey)) {
+        storeSet(VIEWED_FLAG + vkey, '1');
+        fetch(LIKE_API + '/hit/' + LIKE_NS + '/' + VIEW_PREFIX + vkey, { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (!d) return;
+            var el = document.querySelector('[data-views-for="' + vkey + '"]');
+            if (el) paintViews(el, d.value);
+          })
+          .catch(function () {});
+      }
     });
   });
 
@@ -70,6 +85,8 @@
        يبوّظ الصفحة، والرقم بيظهر بس لما الخدمة ترجّع قيمة.
      --------------------------------------------------------------------- */
   var LIKE_API = 'https://abacus.jasoncameron.dev';
+  var VIEW_PREFIX = 'views-';          /* مفتاح عدّاد المشاهدات لكل حلقة */
+  var VIEWED_FLAG = 'irab-viewed:';    /* عشان المشاهدة تتعد مرة واحدة في الزيارة */
   var LIKE_NS = 'oa257618-dotcom.github.io';
   var LIKED_PREFIX = 'irab-liked:';
 
@@ -129,6 +146,23 @@
         .catch(function () {})   /* الشبكة وقعت: اللايك محفوظ على الجهاز، والرقم مش هيظهر */
         .then(function () { btn.removeAttribute('data-busy'); });
     });
+  });
+
+  /* عدد المشاهدات: بيظهر على الكارت لما الخدمة ترجّع قيمة */
+  function paintViews(el, value) {
+    var out = el.querySelector('[data-views]');
+    if (!out || typeof value !== 'number' || !isFinite(value)) return;
+    out.textContent = arNum(value);
+    el.hidden = false;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-views-for]'), function (el) {
+    var key = (el.getAttribute('data-views-for') || '').trim();
+    if (!key) return;
+    fetch(LIKE_API + '/get/' + LIKE_NS + '/' + VIEW_PREFIX + key, { cache: 'no-store' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) { if (data) paintViews(el, data.value); })
+      .catch(function () {});
   });
 
   /* ---------- نافذة المشاركة ---------- */
