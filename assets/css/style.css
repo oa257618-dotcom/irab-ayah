@@ -363,7 +363,7 @@ a{color:inherit}
 .ep-thumb{
   position:relative;
   display:block; width:100%;
-  aspect-ratio:16/9;
+  aspect-ratio:9/16;
   padding:0; border:0; cursor:pointer;
   background:
     radial-gradient(60% 60% at 50% 45%, rgba(227,192,101,.16), transparent 70%),
@@ -381,8 +381,8 @@ a{color:inherit}
   pointer-events:none;
 }
 .ep-play{
-  position:absolute; top:50%; left:50%;
-  width:58px; height:58px; margin:-29px 0 0 -29px;
+  position:absolute; bottom:16px; inset-inline-start:16px;
+  width:54px; height:54px; margin:0;
   display:grid; place-items:center;
   border:1.5px solid rgba(227,192,101,.6);
   border-radius:50%;
@@ -416,7 +416,6 @@ a{color:inherit}
 .ep-thumb.is-loaded .ep-play,
 .ep-thumb.is-loaded .ep-thumb-note,
 .ep-thumb.is-loaded .ep-poster{display:none}
-.ep-thumb.is-loaded{aspect-ratio:9/16}
 .ep-thumb video{position:absolute; inset:0; width:100%; height:100%; border:0; background:#08120F; object-fit:contain}
 
 .ep-body{padding:18px 18px 20px}
