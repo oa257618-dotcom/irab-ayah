@@ -421,8 +421,8 @@ a{color:inherit}
   display:block; width:56%; height:112%;
   object-fit:cover; object-position:top center;
   border-radius:50% 50% 0 0 / 34% 34% 0 0;
-  filter:blur(1.9px) saturate(.96) brightness(.97);
-  transform:translateX(-50%) scale(1.05);
+  opacity:.72;
+  transform:translateX(-50%);
 }
 /* الإطار الذهبي crisp فوق الصورة المضيبة */
 .ep-thumb::before{
