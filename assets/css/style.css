@@ -380,6 +380,15 @@ a{color:inherit}
   opacity:.14;
   pointer-events:none;
 }
+.ep-pill{
+  position:absolute; bottom:12px; right:12px; z-index:3;
+  padding:4px 11px;
+  border:1px solid rgba(227,192,101,.45);
+  border-radius:999px;
+  background:rgba(11,26,23,.62);
+  color:var(--gold); font-size:12px; font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
 .ep-play{
   position:absolute; top:50%; left:50%;
   width:56px; height:56px; margin:-28px 0 0 -28px;
@@ -443,6 +452,10 @@ a{color:inherit}
   margin:0 0 8px;
   font-size:18px; font-weight:700; line-height:1.6;
   color:var(--cream);
+}
+.ep-sub{
+  margin:0 0 8px;
+  color:var(--muted); font-size:15px; font-weight:500;
 }
 .ep-ayah-ref{color:var(--muted); font-weight:500; font-size:15px; white-space:nowrap}
 .ep-snippet{
