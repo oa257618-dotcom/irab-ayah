@@ -7,7 +7,7 @@
 <title>أرقام «إعراب آية»</title>
 <meta name="theme-color" content="#10231F">
 <link rel="icon" href="assets/img/favicon.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/style.css?v=22">
+<link rel="stylesheet" href="assets/css/style.css?v=24">
 <style>
   body{background:#0E1F1B;color:#EFE9DC;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 18px}
   .stats{width:100%;max-width:520px}
@@ -29,6 +29,8 @@
   <div class="row"><span class="label">المتابعين (اللي دخلوا اشتركوا)</span><span class="num" id="followers">—</span></div>
   <div class="row"><span class="label">لايكات الحلقة ١</span><span class="num" id="likes">—</span></div>
   <div class="row"><span class="label">مشاهدات الحلقة ١</span><span class="num" id="views">—</span></div>
+  <div class="row"><span class="label">لايكات الحلقة ٢</span><span class="num" id="likes2">—</span></div>
+  <div class="row"><span class="label">مشاهدات الحلقة ٢</span><span class="num" id="views2">—</span></div>
 
   <p class="note">آخر تحديث: <span id="when">—</span><br><a href="index.html">رجوع للموقع</a></p>
 </main>
@@ -60,10 +62,12 @@
   }
 
   function refresh() {
-    Promise.all([get('subscribers'), get('ep-01'), get('views-ep-01')]).then(function (v) {
+    Promise.all([get('subscribers'), get('ep-01'), get('views-ep-01'), get('ep-02'), get('views-ep-02')]).then(function (v) {
       set('followers', v[0] === null ? null : v[0]);
       set('likes', v[1] === null ? null : v[1]);
       set('views', v[2] === null ? null : v[2]);
+      set('likes2', v[3] === null ? null : v[3]);
+      set('views2', v[4] === null ? null : v[4]);
       var w = document.getElementById('when');
       if (w) w.textContent = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
     });
