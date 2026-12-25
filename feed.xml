@@ -10,7 +10,7 @@
     <link>https://oa257618-dotcom.github.io/irab-ayah/</link>
     <description>إعراب آيات القرآن الكريم كلمة بكلمة — سلسلة من إعداد عمر أحمد.</description>
     <language>ar</language>
-    <lastBuildDate>Fri, 18 Dec 2026 19:45:00 +0200</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 20:30:00 +0200</lastBuildDate>
     <atom:link href="https://oa257618-dotcom.github.io/irab-ayah/feed.xml" rel="self" type="application/rss+xml"/>
 
     <item>
@@ -20,6 +20,15 @@
       <description>إعراب ﴿الحمدُ للهِ﴾ من سورة الفاتحة، كلمة بكلمة — بصوت عمر أحمد.</description>
       <enclosure url="https://oa257618-dotcom.github.io/irab-ayah/assets/video/ep-01.mp4" length="2387300" type="video/mp4"/>
       <pubDate>Wed, 16 Dec 2026 18:58:00 +0200</pubDate>
+    </item>
+
+    <item>
+      <title>الحلقة ٢ — فَإِنَّ مَعَ الْعُسْرِ يُسْرًا (الشرح ٥)</title>
+      <link>https://oa257618-dotcom.github.io/irab-ayah/#ep-02</link>
+      <guid isPermaLink="true">https://oa257618-dotcom.github.io/irab-ayah/#ep-02</guid>
+      <description>إعراب ﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا﴾ من سورة الشرح، كلمة بكلمة — بصوت عمر أحمد.</description>
+      <enclosure url="https://oa257618-dotcom.github.io/irab-ayah/assets/video/ep-02.mp4" length="2496172" type="video/mp4"/>
+      <pubDate>Fri, 25 Dec 2026 20:30:00 +0200</pubDate>
     </item>
 
   </channel>
