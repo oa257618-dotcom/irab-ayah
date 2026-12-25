@@ -38,6 +38,7 @@
 
     btn.addEventListener('click', function () {
       if (btn.classList.contains('is-loaded')) return;
+      btn.classList.add('is-loading');
       var video = document.createElement('video');
       video.src = src;
       video.controls = true;
@@ -47,6 +48,21 @@
       video.setAttribute('aria-label', btn.getAttribute('aria-label') || 'الحلقة');
       btn.appendChild(video);
       btn.classList.add('is-loaded');
+      video.addEventListener('playing', function () { btn.classList.remove('is-loading'); });
+      video.addEventListener('error', function () { btn.classList.remove('is-loading'); });
+
+      /* بعد ما الحلقة تخلص: تنبيه اشتراك صغير تحت الفيديو */
+      video.addEventListener('ended', function () {
+        if (document.querySelector('.sub-nudge')) return;
+        var d = document.createElement('div');
+        d.className = 'sub-nudge';
+        d.innerHTML = '<span>عجبك؟ اشترك يوصلك كل حلقة جديدة</span><button type="button" class="sub-nudge-btn">اشترك</button>';
+        d.querySelector('button').addEventListener('click', function () {
+          var b = document.querySelector('.nav-sub');
+          if (b) b.click();
+        });
+        if (btn.parentNode) btn.parentNode.insertBefore(d, btn.nextSibling);
+      });
 
       /* عدّاد المشاهدات: بيزيد مرة واحدة في الزيارة */
       var card = btn.closest ? btn.closest('.ep-card') : null;
